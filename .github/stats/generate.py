@@ -21,7 +21,7 @@ CONFIG = json.loads((ROOT / ".github/stats/config.json").read_text(encoding="utf
 OUT = ROOT / "assets"
 
 QUERY = """query($login: String!) { user(login: $login) { contributionsCollection {
-  totalCommitContributions totalPullRequestContributions totalIssueContributions
+  totalCommitContributions totalPullRequestContributions totalIssueContributions restrictedContributionsCount
   contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
   commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner } contributions { totalCount } }
 } } }"""
@@ -155,10 +155,14 @@ def areas_card(cc):
                          f'<text x="{x + 14}" y="{y}" fill="{SOFT}" font-size="11.5">{escape(name)}</text>'
                          f'<text x="{x + col_w - 22}" y="{y}" fill="{MUTED}" font-size="11.5" text-anchor="end">{n}</text>')
     repos = sum(len(v) for v in by_area.values())
-    parts.append(f'<text x="24" y="232" fill="{MUTED}" font-size="11">{cc["totalCommitContributions"]} commits · '
+    private = cc["restrictedContributionsCount"]
+    if private:
+        parts.append(f'<text x="24" y="222" fill="{SOFT}" font-size="11.5"><tspan font-weight="600">+{private}</tspan> '
+                     f'contributions in private repositories</text>')
+    parts.append(f'<text x="24" y="248" fill="{MUTED}" font-size="11">Public: {cc["totalCommitContributions"]} commits · '
                  f'{cc["totalPullRequestContributions"]} pull requests · {cc["totalIssueContributions"]} issues · '
                  f'{repos} projects</text>')
-    parts.append(f'<line x1="430" y1="24" x2="430" y2="226" stroke="{BORDER}"/>')
+    parts.append(f'<line x1="430" y1="24" x2="430" y2="244" stroke="{BORDER}"/>')
 
     # contributions per month
     monthly = collections.OrderedDict()
@@ -168,7 +172,7 @@ def areas_card(cc):
     months = list(monthly.items())[-12:]
     top_m = max(months, key=lambda m: m[1])
     mmax = top_m[1] or 1
-    bx, base, bh, bw, gap = 454, 206, 120, 22, 4.5
+    bx, base, bh, bw, gap = 454, 222, 136, 22, 4.5
     parts.append(f'<text x="{bx}" y="38" fill="{TEXT}" font-size="13" font-weight="600">Contributions per month</text>'
                  f'<text x="{bx}" y="56" fill="{MUTED}" font-size="11">peak: {top_m[1]} in '
                  f'{dt.date.fromisoformat(top_m[0] + "-01").strftime("%B %Y")}</text>')
@@ -181,9 +185,9 @@ def areas_card(cc):
                      f'<text x="{x + bw / 2:.1f}" y="{base + 16}" fill="{MUTED}" font-size="10" text-anchor="middle">{label}</text>')
 
     title = ('<text x="24" y="38" fill="#e6edf3" font-size="15" font-weight="600">Where my commits went</text>'
-             f'<text x="24" y="56" fill="{MUTED}" font-size="11">last 12 months · updated daily</text>')
+             f'<text x="24" y="56" fill="{MUTED}" font-size="11">public repositories, last 12 months · updated daily</text>')
     split = ", ".join(f'{sums[k] / total:.0%} {c["label"]}' for k, c in area_cfg.items())
-    return svg(252, title + "".join(parts), f"Commits by area in the last year: {split}")
+    return svg(270, title + "".join(parts), f"Commits by area in the last year: {split}")
 
 
 def main():
