@@ -66,8 +66,8 @@ Reproducible pipeline that trains and evaluates machine learning models against 
 ⭐⭐ **UniBot — Pampa Live Messenger**
 Institutional conversational assistant for Unipampa, inspired by Windows Live Messenger, where courses, departments and services become chat contacts. An orchestrator combines quick facts, hybrid-retrieval RAG over ChromaDB, conversation memory and an external search fallback. Python, FastAPI, Agno, React and Vite, with 39 Pytest tests. [Repository](https://github.com/doffyGC/UniBot)
  
-⭐⭐ **The Science Behind the Hit — Music Analytics Dashboard**
-Bronze/silver/gold data pipeline over 2,000 Spotify tracks (2000–2019), answering what characterizes a hit in a heavily imbalanced dataset, with findings shown in a multipage Streamlit dashboard running via Docker Compose.
+⭐⭐⭐ **InsightMiner — AI Data Analysis Agent**
+AI agent that turns any dataset (CSV, Excel, Parquet or JSON) into a ranked board of findings you can check: statistical tests and code compute every number, and the LLM only narrates, with each figure it writes checked against the computed facts. Ships a chat CLI with sandboxed pandas/DuckDB queries, self-contained HTML reports and a web dashboard. Python, FastAPI, Agno, DuckDB and React, with a benchmark that finds 34 of 34 planted insights. [Repository](https://github.com/doffyGC/InsightMiner)
  
 ### 🌐 Full-Stack
  
