@@ -1,0 +1,28 @@
+{
+  "login": "doffyGC",
+  "default_area": "fullstack",
+  "areas": {
+    "ai": { "label": "AI & Research", "color": "#a371f7" },
+    "fullstack": { "label": "Full-stack", "color": "#2f81f7" }
+  },
+  "repos": {
+    "sequincozes/ereno-ai": { "name": "ERENO AI", "area": "ai" },
+    "sequincozes/ereno-2.0": { "name": "ERENO 2.0", "area": "ai" },
+    "doffyGC/sistema-ingresso-adversarial": { "name": "Adversarial Ticketing", "area": "ai" },
+    "doffyGC/explicability-GOOSE-research": { "name": "Gray-GOOSE", "area": "ai" },
+    "doffyGC/InsightMiner": { "name": "InsightMiner", "area": "ai" },
+    "doffyGC/UniBot": { "name": "UniBot", "area": "ai" },
+    "doffyGC/hindsight": { "name": "Hindsight", "area": "ai" },
+    "doffyGC/dashboard-icd": { "name": "Science Behind the Hit", "area": "ai" },
+    "doffyGC/prompt-experiments-TD": { "name": "Prompt Engineering Study", "area": "ai" },
+    "doffyGC/ERENO-AI-LAB": { "name": "ERENO AI Lab", "area": "ai" },
+    "camillabdt/adversarialagnoagent": { "name": "Adversarial Agno Agent", "area": "ai" },
+    "ScavengerProject/ScavengerProject-repo": { "name": "Scavenger Project", "area": "fullstack" },
+    "ScavengerProject/ScavengerProject-doc": { "name": "Scavenger Project", "area": "fullstack" },
+    "MariPadilha/bah_delivery": { "name": "Bah Delivery", "area": "fullstack" },
+    "doffyGC/doffyGC.github.io": { "name": "Portfolio", "area": "fullstack" },
+    "doffyGC/Recurso-Educacional-Aberto": { "name": "Open Educational Resource", "area": "fullstack" },
+    "doffyGC/doffyGC": { "name": "GitHub Profile", "area": "fullstack" },
+    "doffyGC/MundtHub": { "name": "MundtHub", "area": "fullstack" }
+  }
+}

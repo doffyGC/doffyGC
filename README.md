@@ -82,6 +82,7 @@ Marketplace with a full negotiation workflow modeled with the State pattern, plu
  
 ## 📊 GitHub Stats
  
-![My Github Stats](https://github-readme-stats.vercel.app/api?username=doffyGC)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=doffyGC&layout=compact&langs_count=10&exclude_repo=kasweb)
+![Contribution calendar: contributions in the last year with streaks](assets/stats-calendar.svg)
+
+![Where my commits went: commits by area and contributions per month](assets/stats-areas.svg)
  
